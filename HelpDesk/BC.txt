@@ -1,0 +1,33 @@
+facts = {"fever", "cough"}
+
+rules = [
+    (["fever", "cough"], "flu"),
+    (["flu"], "viral_infection"),
+    (["viral_infection"], "take_rest")
+]
+
+def backward_chaining(goal, facts, rules, visited=None):
+    if visited is None:
+        visited = set()
+    if goal in facts:
+        print("Fact found:", goal)
+        return True
+    if goal in visited:
+        return False
+    visited.add(goal)
+    for conditions, conclusion in rules:
+        if conclusion == goal:
+            print("\nTrying to prove:", goal)
+            print("Using rule:", conditions, "->", conclusion)
+            if all(backward_chaining(condition, facts, rules, visited)
+                   for condition in conditions):
+                return True
+
+    return False
+goal = "take_rest"
+print("--- Backward Chaining ---")
+print("Goal:", goal)
+if backward_chaining(goal, facts, rules):
+    print("\nConclusion: Goal", goal, "can be proved.")
+else:
+    print("\nConclusion: Goal", goal, "cannot be proved.")
