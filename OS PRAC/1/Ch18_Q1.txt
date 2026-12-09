@@ -1,0 +1,110 @@
+#!/bin/bash
+# Chit 18 - Q1
+# Task: Shell script for basic file operations using a menu:
+#       Create, Display, Append data, Delete, Exit.
+
+while true
+do
+    echo "------ FILE OPERATIONS MENU ------"
+    echo "1. Create File"
+    echo "2. Display File"
+    echo "3. Append Data"
+    echo "4. Delete File"
+    echo "5. Exit"
+
+    echo "Enter your choice:"
+    read choice
+
+    case $choice in
+
+        1)
+            echo "Enter filename:"
+            read filename
+            touch "$filename"
+            echo "File created successfully."
+            ;;
+
+        2)
+            echo "Enter filename:"
+            read filename
+
+            if [ -f "$filename" ]
+            then
+                echo "File contents:"
+                cat "$filename"
+            else
+                echo "File does not exist."
+            fi
+            ;;
+
+        3)
+            echo "Enter filename:"
+            read filename
+
+            if [ -f "$filename" ]
+            then
+                echo "Enter data to append:"
+                read data
+                echo "$data" >> "$filename"
+                echo "Data appended successfully."
+            else
+                echo "File does not exist."
+            fi
+            ;;
+
+        4)
+            echo "Enter filename:"
+            read filename
+
+            if [ -f "$filename" ]
+            then
+                rm "$filename"
+                echo "File deleted successfully."
+            else
+                echo "File does not exist."
+            fi
+            ;;
+
+        5)
+            echo "Exiting program."
+            break
+            ;;
+
+        *)
+            echo "Invalid choice. Try again."
+            ;;
+
+    esac
+
+done
+
+# ==================== HOW TO PERFORM ====================
+# Step 1: Open Ubuntu Terminal and create a folder:
+#           mkdir OS_Chit18_Q1
+#           cd OS_Chit18_Q1
+#
+# Step 2: Create the script file and paste this code:
+#           nano file_operations.sh
+#         (Save: Ctrl+O, Enter. Exit: Ctrl+X)
+#
+# Step 3: Give execute permission:
+#           chmod +x file_operations.sh
+#
+# Step 4: Run the script:
+#           ./file_operations.sh
+#
+# SAMPLE RUN (enter these choices one by one):
+#   Choice 1 -> filename: notes.txt
+#       Output: File created successfully.
+#   Choice 3 -> filename: notes.txt -> data: Operating Systems Practical
+#       Output: Data appended successfully.
+#   Choice 2 -> filename: notes.txt
+#       Output: File contents:
+#               Operating Systems Practical
+#   Choice 4 -> filename: notes.txt
+#       Output: File deleted successfully.
+#   Choice 2 -> filename: notes.txt   (after delete)
+#       Output: File does not exist.
+#   Choice 5
+#       Output: Exiting program.
+# ========================================================

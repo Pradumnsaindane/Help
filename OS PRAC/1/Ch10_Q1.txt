@@ -1,0 +1,34 @@
+#!/bin/bash
+
+echo "Enter number of students:"
+read n
+
+for ((i=1; i<=n; i++))
+do
+    echo "Enter student name:"
+    read name
+
+    echo "Enter roll number:"
+    read roll
+
+    echo "$name $roll" >> students.txt
+
+    echo "Student record added successfully."
+done
+
+echo "All student records:"
+cat students.txt
+
+
+# STEPS TO PERFORM (Ubuntu/Linux Terminal)
+#
+# 1. Open terminal:            Ctrl + Alt + T
+# 2. Create folder:            mkdir OS_Chit10_Q1
+# 3. Enter folder:             cd OS_Chit10_Q1
+# 4. Create script file:       nano students.sh
+# 5. Paste the code above, save in nano: Ctrl + O, Enter, Ctrl + X
+# 6. Give execute permission:  chmod +x students.sh
+# 7. Run the script:           ./students.sh
+# 8. Check the file:           cat students.txt
+# 9. Test append mode: run the script again with another student;
+#    the old records stay and the new record is added at the end.

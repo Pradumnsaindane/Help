@@ -1,0 +1,102 @@
+/*
+ * Chit 20 - Q1
+ * Task: Use fork() and exec() to execute another program.
+ *       The parent creates a child with fork(); the child replaces
+ *       itself with another program (hello) using execl().
+ *
+ * This task needs TWO C files: hello.c and main.c
+ */
+
+
+/* ================= FILE 1: hello.c ================= */
+/* (the program executed by the child using exec)     */
+
+#include <stdio.h>
+#include <unistd.h>
+
+int main()
+{
+    printf("Child: I am executing another program.\n");
+    printf("Child PID: %d\n", getpid());
+
+    return 0;
+}
+
+
+/* ================= FILE 2: main.c ================== */
+/* (parent program that uses fork() and execl())      */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+
+int main()
+{
+    pid_t pid;
+
+    printf("Parent: Creating child process.\n");
+
+    pid = fork();
+
+    if (pid < 0)
+    {
+        printf("Fork failed.\n");
+        return 1;
+    }
+    else if (pid == 0)
+    {
+        printf("Child: Executing another program.\n");
+
+        execl("./hello", "hello", NULL);
+
+        perror("exec failed");
+        exit(1);
+    }
+    else
+    {
+        printf("Parent: Child PID = %d\n", pid);
+
+        wait(NULL);
+
+        printf("Parent: Child execution completed.\n");
+    }
+
+    return 0;
+}
+
+/*
+ * ==================== HOW TO PERFORM ====================
+ * Step 1: Open Ubuntu Terminal and create a folder:
+ *           mkdir OS_Chit20_Q1
+ *           cd OS_Chit20_Q1
+ *
+ * Step 2: Create hello.c and paste the code of FILE 1 only:
+ *           nano hello.c
+ *         (Save: Ctrl+O, Enter. Exit: Ctrl+X)
+ *
+ * Step 3: Create main.c and paste the code of FILE 2 only:
+ *           nano main.c
+ *
+ * Step 4: Compile hello.c FIRST (main.c runs ./hello):
+ *           gcc hello.c -o hello
+ *
+ * Step 5: Compile main.c:
+ *           gcc main.c -o main
+ *
+ * Step 6: Run the main program:
+ *           ./main
+ *
+ * EXPECTED OUTPUT (PID will differ on your computer):
+ *   Parent: Creating child process.
+ *   Parent: Child PID = 2456
+ *   Child: Executing another program.
+ *   Child: I am executing another program.
+ *   Child PID: 2456
+ *   Parent: Child execution completed.
+ *
+ * NOTE: The order of parent and child messages before wait() can vary
+ *       due to process scheduling.
+ * ========================================================
+ */

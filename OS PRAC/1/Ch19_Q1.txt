@@ -1,0 +1,88 @@
+/*
+ * Chit 19 - Q1
+ * Task: Simple semaphore demonstration in C.
+ *       Two threads increment a shared counter; a semaphore (initial
+ *       value 1) lets only one thread update the counter at a time.
+ */
+
+#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
+
+int counter = 0;
+
+sem_t semaphore;
+
+void *increment(void *arg)
+{
+    int id = *(int *)arg;
+
+    for (int i = 1; i <= 5; i++)
+    {
+        sem_wait(&semaphore);
+
+        counter++;
+
+        printf("Thread %d: Counter = %d\n", id, counter);
+
+        sem_post(&semaphore);
+    }
+
+    return NULL;
+}
+
+int main()
+{
+    pthread_t t1, t2;
+
+    int id1 = 1, id2 = 2;
+
+    sem_init(&semaphore, 0, 1);
+
+    pthread_create(&t1, NULL, increment, &id1);
+    pthread_create(&t2, NULL, increment, &id2);
+
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+
+    printf("\nFinal Counter Value = %d\n", counter);
+
+    sem_destroy(&semaphore);
+
+    return 0;
+}
+
+/*
+ * ==================== HOW TO PERFORM ====================
+ * Step 1: Open Ubuntu Terminal and create a folder:
+ *           mkdir OS_Chit19_Q1
+ *           cd OS_Chit19_Q1
+ *
+ * Step 2: Create the C file and paste this code:
+ *           nano semaphore.c
+ *         (Save: Ctrl+O, Enter. Exit: Ctrl+X)
+ *
+ * Step 3: Compile (the -pthread flag is required):
+ *           gcc semaphore.c -o semaphore -pthread
+ *
+ * Step 4: Run the program:
+ *           ./semaphore
+ *
+ * EXPECTED OUTPUT (order of threads may vary):
+ *   Thread 1: Counter = 1
+ *   Thread 1: Counter = 2
+ *   Thread 2: Counter = 3
+ *   Thread 1: Counter = 4
+ *   Thread 2: Counter = 5
+ *   Thread 2: Counter = 6
+ *   Thread 1: Counter = 7
+ *   Thread 2: Counter = 8
+ *   Thread 1: Counter = 9
+ *   Thread 2: Counter = 10
+ *
+ *   Final Counter Value = 10
+ *
+ * NOTE: The thread order can change on each run, but the final
+ *       counter is always 10.
+ * ========================================================
+ */

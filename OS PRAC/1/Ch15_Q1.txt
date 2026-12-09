@@ -1,0 +1,27 @@
+#!/bin/bash
+
+echo "Enter filename:"
+read filename
+
+if [ -f "$filename" ]
+then
+    echo "File exists."
+    echo "File contents:"
+    cat "$filename"
+else
+    echo "File does not exist."
+fi
+
+
+# STEPS TO PERFORM (Ubuntu/Linux Terminal)
+#
+# 1. Open terminal:            Ctrl + Alt + T
+# 2. Create folder:            mkdir OS_Chit15_Q1
+# 3. Enter folder:             cd OS_Chit15_Q1
+# 4. Create script file:       nano check_file.sh
+# 5. Paste the code above, save in nano: Ctrl + O, Enter, Ctrl + X
+# 6. Give execute permission:  chmod +x check_file.sh
+# 7. Create a test file:       echo "Welcome to Operating Systems Practical" > notes.txt
+# 8. Run the script:           ./check_file.sh
+# 9. Test 1 (file exists):     enter notes.txt
+# 10. Test 2 (no such file):   run again and enter abc.txt

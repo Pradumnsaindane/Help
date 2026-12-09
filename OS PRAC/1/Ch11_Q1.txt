@@ -1,0 +1,68 @@
+/* ===================== hello.c ===================== */
+
+#include <stdio.h>
+
+int main()
+{
+    printf("Hello! This is the new program executed by execve().\n");
+    return 0;
+}
+
+
+/* ===================== main.c ===================== */
+
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+
+int main()
+{
+    pid_t pid;
+
+    printf("Parent process started.\n");
+
+    pid = fork();
+
+    if (pid < 0)
+    {
+        printf("Fork failed.\n");
+    }
+    else if (pid == 0)
+    {
+        printf("Child process created.\n");
+        printf("Child PID: %d\n", getpid());
+
+        char *args[] = {"./hello", NULL};
+
+        char *env[] = {NULL};
+
+        execve("./hello", args, env);
+
+        printf("execve failed.\n");
+    }
+    else
+    {
+        printf("Parent process PID: %d\n", getpid());
+        wait(NULL);
+        printf("Child process completed.\n");
+    }
+
+    return 0;
+}
+
+/*
+STEPS TO PERFORM (Ubuntu/Linux Terminal)
+
+1. Open terminal:            Ctrl + Alt + T
+2. Create folder:            mkdir OS_Chit11_Q1
+3. Enter folder:             cd OS_Chit11_Q1
+4. Create hello.c:           nano hello.c
+   Paste the hello.c code above, save: Ctrl + O, Enter, Ctrl + X
+5. Compile hello.c first:    gcc hello.c -o hello
+   (execve() needs the compiled executable, not the source file)
+6. Create main.c:            nano main.c
+   Paste the main.c code above, save: Ctrl + O, Enter, Ctrl + X
+7. Compile main.c:           gcc main.c -o main
+8. Run:                      ./main
+*/

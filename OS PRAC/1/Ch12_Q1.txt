@@ -1,0 +1,51 @@
+#include <stdio.h>
+#include <pthread.h>
+#include <unistd.h>
+
+void *thread_function(void *arg)
+{
+    for (int i = 1; i <= 5; i++)
+    {
+        printf("Child Thread: %d\n", i);
+        sleep(1);
+    }
+
+    return NULL;
+}
+
+int main()
+{
+    pthread_t thread;
+
+    for (int i = 1; i <= 5; i++)
+    {
+        printf("Main Thread: %d\n", i);
+
+        if (i == 1)
+        {
+            pthread_create(&thread, NULL, thread_function, NULL);
+        }
+
+        sleep(1);
+    }
+
+    pthread_join(thread, NULL);
+
+    printf("Both threads completed.\n");
+
+    return 0;
+}
+
+/*
+STEPS TO PERFORM (Ubuntu/Linux Terminal)
+
+1. Open terminal:            Ctrl + Alt + T
+2. Create folder:            mkdir OS_Chit12_Q1
+3. Enter folder:             cd OS_Chit12_Q1
+4. Create C file:            nano thread.c
+5. Paste the code above, save in nano: Ctrl + O, Enter, Ctrl + X
+6. Compile:                  gcc thread.c -o thread -pthread
+7. Run:                      ./thread
+
+Note: -pthread is required to link the POSIX thread library.
+*/
